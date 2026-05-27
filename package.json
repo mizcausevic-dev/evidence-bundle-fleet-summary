@@ -1,0 +1,61 @@
+{
+  "name": "evidence-bundle-fleet-summary",
+  "version": "0.1.0",
+  "description": "Fleet-analyze a directory of evidence-bundle manifests. Counts by purpose, flags expired bundles, unsigned audit / compliance / regulatory bundles, cross-bundle hash collisions, oversized bundles, missing provenance. Completes the fleet-summary trio alongside agent-card-fleet-summary and prompt-provenance-fleet-summary.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "mizcausevic-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mizcausevic-dev/evidence-bundle-fleet-summary"
+  },
+  "keywords": [
+    "evidence",
+    "provenance",
+    "audit",
+    "compliance",
+    "fleet",
+    "governance",
+    "ai-governance",
+    "kinetic-gain-suite",
+    "typescript"
+  ],
+  "bin": {
+    "evidence-bundle-fleet-summary": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "demo": "tsx src/cli.ts fixtures/bundles --format markdown",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
